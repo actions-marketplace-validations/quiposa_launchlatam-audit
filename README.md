@@ -39,7 +39,7 @@ Or run directly via `npx` without pinning an Action repo:
 - run: npx --yes launchlatam-audit . --fail-on-critical
 ```
 
-See the full sample workflow in [`.github/workflows/launchlatam-audit.yml`](.github/workflows/launchlatam-audit.yml).
+A full sample workflow (`.github/workflows/launchlatam-audit.yml`) will be added to this repository shortly.
 
 ### Action Inputs & Outputs
 
