@@ -1,6 +1,6 @@
 {
   "name": "launchlatam-audit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Fast zero-dependency passive security & launch-readiness CLI and GitHub Action for AI-built apps (Lovable, Bolt, Cursor, v0 + Supabase + Mercado Pago/Pix/Stripe).",
   "type": "module",
   "bin": {
