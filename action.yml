@@ -1,0 +1,95 @@
+name: 'LaunchLatam Security & Launch Readiness Audit'
+description: 'Zero-dependency passive security & launch-readiness check for AI-built apps (Lovable, Bolt, Cursor, v0 + Supabase + Mercado Pago/Pix/Stripe).'
+author: 'Quiposa / LaunchLatam'
+branding:
+  icon: 'shield'
+  color: 'blue'
+
+inputs:
+  target:
+    description: 'Local directory path or public HTTPS URL to scan'
+    required: false
+    default: '.'
+  fail-on-critical:
+    description: 'Fail the GitHub Actions step if any CRITICAL finding is detected (true/false)'
+    required: false
+    default: 'true'
+  output-format:
+    description: 'Console output format: text or json'
+    required: false
+    default: 'text'
+
+outputs:
+  score:
+    description: 'Launch readiness score (0-100)'
+    value: ${{ steps.audit.outputs.score }}
+  critical-count:
+    description: 'Number of CRITICAL findings'
+    value: ${{ steps.audit.outputs.critical_count }}
+  high-count:
+    description: 'Number of HIGH findings'
+    value: ${{ steps.audit.outputs.high_count }}
+  report-path:
+    description: 'Path to the generated JSON report file'
+    value: ${{ steps.audit.outputs.report_path }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Run LaunchLatam passive audit
+      id: audit
+      shell: bash
+      env:
+        LL_TARGET: ${{ inputs.target }}
+        LL_FAIL_ON_CRITICAL: ${{ inputs.fail-on-critical }}
+        LL_OUTPUT_FORMAT: ${{ inputs.output-format }}
+        LL_ACTION_PATH: ${{ github.action_path }}
+      run: |
+        set -euo pipefail
+        REPORT_FILE="launchlatam-audit-report.json"
+
+        node "${LL_ACTION_PATH}/bin/launchlatam-audit.mjs" "${LL_TARGET}" --json > "${REPORT_FILE}"
+
+        if [ "${LL_OUTPUT_FORMAT}" = "json" ]; then
+          cat "${REPORT_FILE}"
+        else
+          node "${LL_ACTION_PATH}/bin/launchlatam-audit.mjs" "${LL_TARGET}"
+        fi
+
+        node - "${REPORT_FILE}" <<'NODE'
+        import fs from "node:fs";
+        const reportPath = process.argv[2];
+        const report = JSON.parse(fs.readFileSync(reportPath, "utf8"));
+        const out = process.env.GITHUB_OUTPUT;
+        if (out) {
+          fs.appendFileSync(out, `score=${report.score}\n`);
+          fs.appendFileSync(out, `critical_count=${report.counts.CRITICAL}\n`);
+          fs.appendFileSync(out, `high_count=${report.counts.HIGH}\n`);
+          fs.appendFileSync(out, `report_path=${reportPath}\n`);
+        }
+        const summary = process.env.GITHUB_STEP_SUMMARY;
+        if (summary) {
+          const rows = (report.findings || []).slice(0, 15).map(f =>
+            `| **${f.severity}** | ${f.title} | \`${f.line ? f.file + ":" + f.line : f.file}\` |`
+          ).join("\n");
+          fs.appendFileSync(summary, [
+            "### LaunchLatam Security & Launch Readiness Audit",
+            `- **Target:** \`${report.target}\``,
+            `- **Score:** **${report.score}/100** | Files scanned: ${report.filesScanned} | Duration: ${report.durationMs}ms`,
+            `- **Findings:** ${report.counts.CRITICAL} critical · ${report.counts.HIGH} high · ${report.counts.MEDIUM} medium · ${report.counts.LOW} low`,
+            "",
+            report.findings.length
+              ? "| Severity | Finding | Location |\n|---|---|---|\n" + rows
+              : "No critical, high, or medium issues detected by automated passive checks.",
+            "",
+            "_Automated passive check (not a manual pentest). Need fixes via PR or our Supabase RLS + Mercado Pago Security Kit? See [LaunchLatam Plans](https://launchlatam.pages.dev/planes/?ref=gh-action)._",
+            ""
+          ].join("\n"));
+        }
+        NODE
+
+        CRITICAL_COUNT=$(node -e 'const r=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")); console.log(r.counts.CRITICAL);' "${REPORT_FILE}")
+        if [ "${LL_FAIL_ON_CRITICAL}" = "true" ] && [ "${CRITICAL_COUNT}" -gt 0 ]; then
+          echo "::error::LaunchLatam Audit detected ${CRITICAL_COUNT} CRITICAL finding(s). Review the job summary or launchlatam-audit-report.json."
+          exit 2
+        fi

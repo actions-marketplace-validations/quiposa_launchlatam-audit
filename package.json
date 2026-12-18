@@ -1,0 +1,42 @@
+{
+  "name": "launchlatam-audit",
+  "version": "0.1.0",
+  "description": "Fast zero-dependency passive security & launch-readiness CLI and GitHub Action for AI-built apps (Lovable, Bolt, Cursor, v0 + Supabase + Mercado Pago/Pix/Stripe).",
+  "type": "module",
+  "bin": {
+    "launchlatam-audit": "./bin/launchlatam-audit.mjs"
+  },
+  "exports": {
+    ".": "./src/scanner.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "action.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node test/cli.test.mjs"
+  },
+  "keywords": [
+    "supabase",
+    "rls",
+    "lovable",
+    "bolt",
+    "cursor",
+    "mercadopago",
+    "pix",
+    "security",
+    "audit",
+    "github-action",
+    "vibe-coding",
+    "latam"
+  ],
+  "author": "Quiposa / LaunchLatam",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "homepage": "https://launchlatam.pages.dev/"
+}

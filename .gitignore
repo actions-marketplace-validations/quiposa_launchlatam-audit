@@ -1,0 +1,4 @@
+node_modules/
+launchlatam-audit-report.json
+*.tgz
+.DS_Store
