@@ -1,5 +1,5 @@
 name: 'LaunchLatam Security & Launch Readiness Audit'
-description: 'Zero-dependency passive security & launch-readiness check for AI-built apps (Lovable, Bolt, Cursor, v0 + Supabase + Mercado Pago/Pix/Stripe).'
+description: 'Passive security and launch-readiness checks for AI-built apps, including Supabase RLS, secrets and payment webhooks.'
 author: 'Quiposa / LaunchLatam'
 branding:
   icon: 'shield'
