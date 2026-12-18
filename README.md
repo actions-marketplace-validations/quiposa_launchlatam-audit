@@ -23,7 +23,7 @@ Drop passive security & launch-readiness checks into any repository in 5 lines:
 
 ```yaml
 - uses: actions/checkout@v4
-- uses: <YOUR_ORG>/launchlatam-audit@v0.1.0
+- uses: quiposa/launchlatam-audit@v0.1.0
   with:
     target: '.'
     fail-on-critical: 'true'

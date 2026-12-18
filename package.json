@@ -38,5 +38,12 @@
   "engines": {
     "node": ">=18.0.0"
   },
-  "homepage": "https://launchlatam.pages.dev/"
+  "homepage": "https://launchlatam.pages.dev/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/quiposa/launchlatam-audit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/quiposa/launchlatam-audit/issues"
+  }
 }
