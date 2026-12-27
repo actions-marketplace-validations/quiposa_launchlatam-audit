@@ -33,12 +33,12 @@
     "vibe-coding",
     "latam"
   ],
-  "author": "Quiposa / LaunchLatam",
+  "author": "Quiposa",
   "license": "MIT",
   "engines": {
     "node": ">=18.0.0"
   },
-  "homepage": "https://launchlatam.pages.dev/",
+  "homepage": "https://launchlatam.pages.dev/en/",
   "repository": {
     "type": "git",
     "url": "https://github.com/quiposa/launchlatam-audit.git"
