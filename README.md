@@ -21,6 +21,8 @@ npx launchlatam-audit . --json --fail-on-critical
 
 ## GitHub Actions
 
+> Prefer the dedicated Action? Use [`quiposa/quiposa-audit-action@v1`](https://github.com/quiposa/quiposa-audit-action): `uses: quiposa/quiposa-audit-action@v1`. It scans a deployed URL or this repository, checks exposed secrets, test-mode checkout keys, public source maps and security headers, and writes a Job Summary.
+
 Drop passive security and checkout-readiness checks into a repository you own or are authorized to review:
 
 ```yaml
