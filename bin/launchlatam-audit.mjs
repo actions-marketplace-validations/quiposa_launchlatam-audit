@@ -25,7 +25,7 @@ if (flags.has("--json")) {
   console.log(JSON.stringify(report, null, 2));
 } else {
   const icon = { CRITICAL: "[CRITICAL]", HIGH: "[HIGH]", MEDIUM: "[MEDIUM]", LOW: "[LOW]" };
-  console.log(`\nLaunchLatam Security & Launch Check — ${report.target}`);
+  console.log(`\nQuiposa Security & Launch Check — ${report.target}`);
   console.log(`Score: ${report.score}/100 | Files: ${report.filesScanned} | Time: ${report.durationMs}ms`);
   console.log(`Summary: ${report.counts.CRITICAL} critical, ${report.counts.HIGH} high, ${report.counts.MEDIUM} medium, ${report.counts.LOW} low\n`);
 
@@ -40,8 +40,9 @@ if (flags.has("--json")) {
   }
 
   console.log("\nNote: Automated check, not a manual audit or pentest.");
-  console.log("Need up to 5 critical findings fixed via PR in 72 business hours ($29 USD) or the Supabase RLS + Mercado Pago Kit?");
-  console.log("-> https://launchlatam.pages.dev/planes/?ref=cli\n");
+  console.log("Free authorized scan: https://launchlatam.pages.dev/en/#escaneo");
+  console.log("24h Security & Checkout Audit (USD 199): https://launchlatam.pages.dev/en/security-audit-24h/");
+  console.log("Support: quiposaglobal@gmail.com\n");
 }
 
 if (flags.has("--fail-on-critical") && report.counts.CRITICAL > 0) {

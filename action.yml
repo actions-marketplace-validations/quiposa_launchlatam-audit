@@ -1,6 +1,6 @@
-name: 'LaunchLatam Security & Launch Readiness Audit'
+name: 'Quiposa Security & Checkout Readiness Audit'
 description: 'Passive security and launch-readiness checks for AI-built apps, including Supabase RLS, secrets and payment webhooks.'
-author: 'Quiposa / LaunchLatam'
+author: 'Quiposa'
 branding:
   icon: 'shield'
   color: 'blue'
@@ -73,7 +73,7 @@ runs:
             `| **${f.severity}** | ${f.title} | \`${f.line ? f.file + ":" + f.line : f.file}\` |`
           ).join("\n");
           fs.appendFileSync(summary, [
-            "### LaunchLatam Security & Launch Readiness Audit",
+            "### Quiposa Security & Checkout Readiness Audit",
             `- **Target:** \`${report.target}\``,
             `- **Score:** **${report.score}/100** | Files scanned: ${report.filesScanned} | Duration: ${report.durationMs}ms`,
             `- **Findings:** ${report.counts.CRITICAL} critical · ${report.counts.HIGH} high · ${report.counts.MEDIUM} medium · ${report.counts.LOW} low`,
@@ -82,7 +82,7 @@ runs:
               ? "| Severity | Finding | Location |\n|---|---|---|\n" + rows
               : "No critical, high, or medium issues detected by automated passive checks.",
             "",
-            "_Automated passive check (not a manual pentest). Need fixes via PR or our Supabase RLS + Mercado Pago Security Kit? See [LaunchLatam Plans](https://launchlatam.pages.dev/planes/?ref=gh-action)._",
+            "_Automated passive check (not a manual pentest). Free authorized scan: [Quiposa](https://launchlatam.pages.dev/en/#escaneo). 24h Security & Checkout Audit (USD 199): [details](https://launchlatam.pages.dev/en/security-audit-24h/). Support: quiposaglobal@gmail.com._",
             ""
           ].join("\n"));
         }

@@ -68,7 +68,8 @@ try {
     stdout = err.stdout;
   }
   assert.equal(exitCode, 2, "Expected exit code 2 with --fail-on-critical");
-  assert.ok(stdout.includes("https://launchlatam.pages.dev/planes/?ref=cli"), "Missing CTA URL in CLI output");
+  assert.ok(stdout.includes("https://launchlatam.pages.dev/en/#escaneo"), "Missing free scan CTA in CLI output");
+  assert.ok(stdout.includes("https://launchlatam.pages.dev/en/security-audit-24h/"), "Missing audit CTA in CLI output");
 
   console.log("ALL CLI TESTS PASSED:", {
     launchlatamRepo: { files: llReport.filesScanned, score: llReport.score, critical: llReport.counts.CRITICAL, durationMs: llReport.durationMs },

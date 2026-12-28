@@ -1,8 +1,10 @@
 # launchlatam-audit
 
-Zero-dependency CLI & GitHub Action to run a fast passive security & launch-readiness check on AI-built apps (Lovable, Bolt, Cursor, v0 + Supabase + Mercado Pago / Pix / Stripe).
+Zero-dependency CLI and GitHub Action by **Quiposa** for a fast, passive security and checkout-readiness check on AI-built apps (Lovable, Bolt, Cursor, v0 + Supabase, plus Mercado Pago / Pix / Stripe).
 
-> **Note:** Automated passive static & HTTP check — not a manual audit or penetration test. Never exploits vulnerabilities or accesses private data.
+> **Passive checks only.** Automated static and HTTP checks — not a manual audit or penetration test. This tool never exploits vulnerabilities or accesses private data. Use it only on repositories and URLs you own or are authorized to review.
+
+Quiposa: [https://launchlatam.pages.dev/en/](https://launchlatam.pages.dev/en/)
 
 ## Quick Start (CLI)
 
@@ -17,29 +19,35 @@ npx launchlatam-audit https://yourapp.com
 npx launchlatam-audit . --json --fail-on-critical
 ```
 
-## GitHub Actions (5-Line CI Integration)
+## GitHub Actions
 
-Drop passive security & launch-readiness checks into any repository in 5 lines:
+> Prefer the dedicated Action? Use [`quiposa/quiposa-audit-action@v1`](https://github.com/quiposa/quiposa-audit-action): `uses: quiposa/quiposa-audit-action@v1`. It scans a deployed URL or this repository, checks exposed secrets, test-mode checkout keys, public source maps and security headers, and writes a Job Summary.
+
+Drop passive security and checkout-readiness checks into a repository you own or are authorized to review:
 
 ```yaml
 - uses: actions/checkout@v4
-- uses: quiposa/launchlatam-audit@v0.1.0
+- uses: quiposa/launchlatam-audit@v0.1.1
   with:
     target: '.'
     fail-on-critical: 'true'
 ```
 
-Or run directly via `npx` without pinning an Action repo:
+Or run directly via `npx` without pinning the Action:
 
 ```yaml
-- uses: actions/checkout@v4
-- uses: actions/setup-node@v4
-  with:
-    node-version: '20'
-- run: npx --yes launchlatam-audit . --fail-on-critical
+name: Passive security check
+on: [push, pull_request]
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npx --yes launchlatam-audit . --fail-on-critical
 ```
-
-A full sample workflow (`.github/workflows/launchlatam-audit.yml`) will be added to this repository shortly.
 
 ### Action Inputs & Outputs
 
@@ -64,6 +72,17 @@ The Action also writes a Markdown summary table directly to your GitHub Actions 
 - **Payment webhook hygiene:** Webhook handlers processing `approved` payments without signature verification (`x-signature` / `hmac` / `stripe-signature`).
 - **Launch readiness:** Security headers (HSTS, CSP, X-Content-Type-Options, Referrer-Policy) and Privacy/Terms links.
 
-## Fix Pack & Production Security Kit
-- Automated browser scanner (free): https://launchlatam.pages.dev/escaneo/
-- Fix Pack ($29 USD — up to 5 critical scan findings fixed via PR in 72 business hours) & Supabase RLS + Mercado Pago Kit: https://launchlatam.pages.dev/planes/?ref=cli
+## Next step with Quiposa
+
+This CLI is a passive first pass. For an authorized review of your own app:
+
+- Free authorized scan (consent form): https://launchlatam.pages.dev/en/#escaneo
+- 24h Security & Checkout Audit (USD 199): https://launchlatam.pages.dev/en/security-audit-24h/
+- Home: https://launchlatam.pages.dev/en/
+- Support: quiposaglobal@gmail.com
+
+**Zero-risk guarantee (USD 199 audit only):** if the authorized review does not find at least one real risk, you get a 100% refund. A real risk is at least one verifiable medium- or high-severity finding: open or missing RLS policies, exposed secret keys, checkout or webhook failures, or missing critical server-side validations. Isolated minor HTTP header notices do not count.
+
+## License
+
+MIT © Quiposa
